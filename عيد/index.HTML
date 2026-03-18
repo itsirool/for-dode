@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معايدة خاصة 🌙</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        body { 
+            margin: 0; padding: 0; font-family: sans-serif; 
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%; animation: gradient 10s ease infinite;
+            display: flex; justify-content: center; align-items: center; height: 100vh;
+        }
+        @keyframes gradient { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
+
+        .card { 
+            width: 85%; max-width: 400px; background: white; 
+            border-radius: 20px; padding: 30px; text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); position: absolute;
+        }
+        .hidden { display: none !important; }
+        h1 { font-size: 80px; margin: 10px 0; }
+        p { font-size: 22px; color: #333; font-weight: bold; }
+        
+        .btn { 
+            background: #28a745; color: white; border: none; padding: 15px 30px; 
+            border-radius: 50px; cursor: pointer; font-size: 18px; font-weight: bold;
+        }
+
+        /* تنسيق المرحلة الأخيرة */
+        .music-img { width: 180px; height: 180px; border-radius: 15px; object-fit: cover; margin: 15px 0; border: 3px solid #eee; }
+        .progress-bar { width: 100%; height: 8px; background: #eee; border-radius: 5px; margin: 15px 0; position: relative; overflow: hidden; }
+        #fill { height: 100%; background: #28a745; width: 0%; transition: 0.1s; }
+        .song-title { font-size: 18px; color: #555; display: block; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <div id="s1" class="card animate__animated animate__fadeIn">
+        <h1>✉️</h1>
+        <p>السلام عليكم</p>
+        <button class="btn" onclick="go(2)">وعليكم السلام</button>
+    </div>
+
+    <div id="s2" class="card hidden animate__animated animate__fadeIn">
+        <h1>🌸</h1>
+        <p>كل عام وأنتي بخير</p>
+        <button class="btn" onclick="go(3)">وأنت بخير وصحة</button>
+    </div>
+
+    <div id="s3" class="card hidden animate__animated animate__fadeIn">
+        <h1>🎁</h1>
+        <p>عيديتك هنا</p>
+        <button class="btn" onclick="start()">وش عيديتي؟</button>
+    </div>
+
+    <div id="final" class="card hidden animate__animated animate__zoomIn">
+        <p>كل عام وانتي بخير يا حلوه 🤍
+عيدك مبارك وعسى هالعيد يمر عليك مليان فرح  وسعادة ما تفارقك
+جعل أيامك كلها أعياد  </p>
+        <img id="cover" src="https://via.placeholder.com/200" class="music-img">
+        <span class="song-title">Click to listen to the full song</span>
+        <div class="progress-bar"><div id="fill"></div></div>
+        <small id="timer">00:00</small>
+        <br>
+        <a id="link" href="#" style="font-size: 12px; color: blue;">Click to listen to the full song</a>
+    </div>
+
+    <audio id="track" src="song.mp3"></audio>
+
+    <script>
+        function go(n) {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            document.getElementById('s'+n).classList.remove('hidden');
+        }
+
+        function start() {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            document.getElementById('final').classList.remove('hidden');
+            
+            // تعديلات المرحلة الأخيرة
+            document.getElementById('cover').src = "https://i.pinimg.com/736x/3a/b3/48/3ab348a6c8ef8442ae4b6db876c1a34b.jpg"; 
+            document.getElementById('link').href = "https://soundcloud.com/khalifaalzaabi706/x-7?si=44c211e0c411432dbdc6c8c0e89ecf7f&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing#t=5%3A33";
+
+            const a = document.getElementById('track');
+            a.play().catch(e => alert("تأكد من وجود ملف song.mp3 في المجلد"));
+
+            a.ontimeupdate = () => {
+                document.getElementById('fill').style.width = (a.currentTime / a.duration * 100) + '%';
+                let m = Math.floor(a.currentTime / 60);
+                let s = Math.floor(a.currentTime % 60);
+                document.getElementById('timer').innerText = (m<10?'0'+m:m)+':'+(s<10?'0'+s:s);
+            };
+        }
+    </script>
+</body>
+</html>
